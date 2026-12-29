@@ -14,18 +14,16 @@ class MainActivity : ComponentActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         setContent {
-            // અહીં આપણે સિમ્પલ UI બનાવીશું
-            var prompt by remember { mutableStateOf("") }
-            var response by remember { mutableStateOf("Ready") }
-            var isLoading by remember { mutableStateOf(false) }
-
-            // TODO: અહીં તમારી API Key ઉમેરો
             val generativeModel = remember {
                 GenerativeModel(
                     modelName = "gemini-pro",
-                    apiKey = "AIzaSy..." // TODO: અહીં API Key મુકો
+                    apiKey = "AQ.Ab8RN6LUgQ7MIeKnrBAyLEM91NO3JcXD6l6xCnLQq4VhSDvpQA"
                 )
             }
+
+            var prompt by remember { mutableStateOf("") }
+            var response by remember { mutableStateOf("Ready") }
+            var isLoading by remember { mutableStateOf(false) }
 
             Column(
                 modifier = Modifier.fillMaxSize().padding(16.dp),
